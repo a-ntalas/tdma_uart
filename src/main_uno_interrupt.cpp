@@ -35,19 +35,19 @@ void loop() {
   rxDatacheck();
   if(syncFlag == true)                            // SYNC pulse detected
   {
-    prev = micros();
+    prev = millis();
     i = 0;
     createPacket(50);
-    Serial.print("\n FRAME\n i = 0\n");
+    Serial.print("\n FRAME\n i = 013\n");
     printQueue();
 
     syncFlag = false;
   }
   
-  if((micros()-prev >= 8000000))                                   // Slot change detected
+  if((millis()-prev >= 500))                                   // Slot change detected
   {
     i = (i+1);
-    prev = micros();
+    prev = millis();
     createPacket(50);
     Serial.print("\n i = ");
     Serial.print(i);

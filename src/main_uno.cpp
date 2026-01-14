@@ -26,6 +26,7 @@ void setup() {
   pinMode(RX, INPUT);
   pinMode(TX, OUTPUT);
   pinMode(SYNC, INPUT_PULLUP);
+  pinMode(7, OUTPUT);
   Serial2.begin(9600);
   Serial.begin(9600);
   setPorts(Serial2, Serial);
@@ -49,7 +50,7 @@ void loop() {
   }
   old_sense = sense;
   
-  if((micros()-prev >= 8000000))                                   // Slot change detected
+  if((micros()-prev >= 500000))                                   // Slot change detected
   {
     i = (i+1);
     prev = micros();
