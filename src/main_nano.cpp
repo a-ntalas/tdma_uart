@@ -53,7 +53,7 @@ void loop() {
     syncFlag = false;
   }
   
-  if((micros()-prev >= 100000))                                   // Slot change detected
+  if((micros()-prev >= 500000))                                   // Slot change detected
   {
     i = (i+1);
     prev = micros();

@@ -39,7 +39,7 @@ void setup() {
   timerSemaphore = xSemaphoreCreateBinary();    // Create semaphore to inform us when the timer has fired
   timer = timerBegin(0, 80, true);              // Set timer frequency to 1MHz
   timerAttachInterrupt(timer, &onTimer, true);  // Attach onTimer function to our timer.
-  timerAlarmWrite(timer, 100000, true);        // Slot lasts 25 ms. Repeat the alarm (third parameter) with unlimited count = 0 (fourth parameter).
+  timerAlarmWrite(timer, 500000, true);        // Slot lasts 25 ms. Repeat the alarm (third parameter) with unlimited count = 0 (fourth parameter).
   timerAlarmEnable(timer);
   delay(2000);
   timerStart(timer);
