@@ -25,8 +25,6 @@ void ARDUINO_ISR_ATTR onTimer() {
   // It is safe to use digitalRead/Write here if you want to toggle an output
 }
 
-int i = 0;
-
 void setup() {
   pinMode(SYNC, OUTPUT);                        // SYNC pulse
   pinMode(EN, OUTPUT);                          // TX Enable pulse
@@ -61,6 +59,10 @@ void loop() {
     Serial.print(isrTime);
     Serial.println(" ms");
 
+    printSlot();
+    incrementSlot();
+    printQueue();
+    
     createPacket(50);
 
     if(isTxSlot())             //if SLOT == 0 (master) 
@@ -75,9 +77,6 @@ void loop() {
       }
 
     }
-    printSlot();
-    incrementSlot();
     digitalWrite(SYNC,0);
-    printQueue();
   }
 }

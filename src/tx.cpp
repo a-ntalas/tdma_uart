@@ -148,7 +148,7 @@ void rxDatacheck()
         }
         data->readBytes((uint8_t *)&rxQueue[0],8);
         terminal->print("Received Packet from User ");
-        terminal->print(current_slot);
+        terminal->print(current_slot + 1);
         terminal->print(": ");
         printPacket(rxQueue[0]);
     }
