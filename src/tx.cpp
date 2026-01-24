@@ -24,14 +24,14 @@ void setSlot(int setter)
     mySlot = setter;
 }
 
-void isTxSlot()
+bool isTxSlot()
 {
     return (current_slot == mySlot);
 }
 
 void incrementSlot()
 {
-    if (mySlot == 0) current_slot = (current_slot) % 3;   // only for master (slot 0 is considered master)
+    if (mySlot == 0) current_slot = (current_slot+1) % 3;   // only for master (slot 0 is considered master)
     else current_slot++;
 }
 

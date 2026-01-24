@@ -9,7 +9,7 @@
 void setPorts(Stream& tx, Stream& terminal);
 
 void setSlot(int setter);
-void isTxSlot();
+bool isTxSlot();
 void incrementSlot();
 void resetSlot();
 
