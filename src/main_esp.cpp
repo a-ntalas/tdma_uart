@@ -69,7 +69,7 @@ void loop() {
       digitalWrite(SYNC,1);    //send SYNC pulse
       digitalWrite(EN, 1);
 
-      delay(1000);                //ensure pulse is not lost (TEMPORARY)
+      // delay(1000);                //ensure pulse is not lost (TEMPORARY)
       if(isTxEmpty()){;}       // tx buffer is empty
       else 
       {

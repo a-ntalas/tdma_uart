@@ -67,7 +67,7 @@ void loop() {
       else
       {
         digitalWrite(EN, 1);
-        delay(2000);
+        // delay(2000);
         txSendPacket();
         digitalWrite(EN, 0);
       }
