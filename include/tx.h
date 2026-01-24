@@ -8,6 +8,11 @@
 
 void setPorts(Stream& tx, Stream& terminal);
 
+void setSlot(int setter);
+void isTxSlot();
+void incrementSlot();
+void resetSlot();
+
 void txNewPacket(uint64_t packet);
 void txClearPacket();
 void txSendPacket();
@@ -16,7 +21,5 @@ bool isTxEmpty();
 void rxDatacheck();
 
 void printPacket(uint64_t v);
-void printSlot(int i);
+void printSlot();
 void printQueue();
-
-

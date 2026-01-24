@@ -17,13 +17,11 @@ volatile uint32_t isrCounter = 0;
 volatile uint32_t lastIsrAt = 0;
 
 void ARDUINO_ISR_ATTR onTimer() {
-  // Increment the counter and set the time of ISR
-  portENTER_CRITICAL_ISR(&timerMux);
+  portENTER_CRITICAL_ISR(&timerMux);             // Increment the counter and set the time of ISR
   isrCounter = isrCounter + 1;
   lastIsrAt = millis();
   portEXIT_CRITICAL_ISR(&timerMux);
-  // Give a semaphore that we can check in the loop
-  xSemaphoreGiveFromISR(timerSemaphore, NULL);
+  xSemaphoreGiveFromISR(timerSemaphore, NULL);   // Give a semaphore that we can check in the loop
   // It is safe to use digitalRead/Write here if you want to toggle an output
 }
 
@@ -31,15 +29,16 @@ int i = 0;
 
 void setup() {
   pinMode(SYNC, OUTPUT);                        // SYNC pulse
-  pinMode(EN, OUTPUT);
+  pinMode(EN, OUTPUT);                          // TX Enable pulse
+  digitalWrite(EN, 0);                          // Disable until transmission  
   Serial.begin(9600);                           // Establish PC communication
   Serial2.begin(9600,SERIAL_8N1,16, 17);        // Gain access to the data bus (RX = 16, TX = 17)
-  digitalWrite(EN, 0);
-  setPorts(Serial2, Serial);
+  setPorts(Serial2, Serial);                    // Hand the UART ports to the TX
+  setSlot(0);                                   // ESP32 is considered master and takes the first slot
   timerSemaphore = xSemaphoreCreateBinary();    // Create semaphore to inform us when the timer has fired
   timer = timerBegin(0, 80, true);              // Set timer frequency to 1MHz
   timerAttachInterrupt(timer, &onTimer, true);  // Attach onTimer function to our timer.
-  timerAlarmWrite(timer, 500000, true);        // Slot lasts 25 ms. Repeat the alarm (third parameter) with unlimited count = 0 (fourth parameter).
+  timerAlarmWrite(timer, 500000, true);         // Slot lasts 500 ms. Repeat the alarm (third parameter) with unlimited count = 0 (fourth parameter).
   timerAlarmEnable(timer);
   delay(2000);
   timerStart(timer);
@@ -50,7 +49,7 @@ void loop() {
 
   if (xSemaphoreTake(timerSemaphore, 0) == pdTRUE) {    // Timer has fired
 
-  uint32_t isrCount = 0, isrTime = 0;
+    uint32_t isrCount = 0, isrTime = 0;
     // Read the interrupt count and time
     portENTER_CRITICAL(&timerMux);
     isrCount = isrCounter;
@@ -64,12 +63,11 @@ void loop() {
 
     createPacket(50);
 
-    if(i==0)      //SLOT 0 (master) 
+    if(isTxSlot())             //if SLOT == 0 (master) 
     {
       digitalWrite(SYNC,1);    //send SYNC pulse
       digitalWrite(EN, 1);
 
-      // delay(1000);                //ensure pulse is not lost (TEMPORARY)
       if(isTxEmpty()){;}       // tx buffer is empty
       else 
       {
@@ -77,8 +75,8 @@ void loop() {
       }
 
     }
-    printSlot(i);
-    i = (i+1) % 3;
+    printSlot();
+    incrementSlot();
     digitalWrite(SYNC,0);
     printQueue();
   }

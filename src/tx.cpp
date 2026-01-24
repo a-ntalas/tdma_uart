@@ -4,6 +4,8 @@ namespace {
   constexpr int QUEUE_SIZE = 3;
 
   int txIndex = 0;
+  int mySlot = 0; 
+  int current_slot = 0;
   uint64_t txQueue[QUEUE_SIZE] = {0};
   uint64_t rxQueue[QUEUE_SIZE] = {0};
 
@@ -15,6 +17,27 @@ void setPorts(Stream& tx, Stream& term)
 {
     data = &tx;
     terminal = &term;
+}
+
+void setSlot(int setter)
+{
+    mySlot = setter;
+}
+
+void isTxSlot()
+{
+    return (current_slot == mySlot);
+}
+
+void incrementSlot()
+{
+    if (mySlot == 0) current_slot = (current_slot) % 3;   // only for master (slot 0 is considered master)
+    else current_slot++;
+}
+
+void resetSlot()
+{
+    current_slot = 0;
 }
 
 void txNewPacket(uint64_t packet)
@@ -108,10 +131,10 @@ void printQueue()
     }
 }
 
-void printSlot(int i)
+void printSlot()
 {
     terminal->print("\n i = ");
-    terminal->print(i);
+    terminal->print(current_slot);
     terminal->println();
 }
 
@@ -128,4 +151,3 @@ void rxDatacheck()
         printPacket(rxQueue[0]);
     }
 }
-
