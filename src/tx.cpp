@@ -25,8 +25,11 @@ void txNewPacket(uint64_t packet)
     return;
   }
 
-  txQueue[txIndex++] = packet;
-  terminal->print("Packet added to TX0\n");
+  txQueue[txIndex] = packet;
+  terminal->print("Packet added to TX[");
+  terminal->print(txIndex);
+  terminal->print("]\n");
+  txIndex++;
 }
 
 void txClearPacket()

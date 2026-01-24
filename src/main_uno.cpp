@@ -1,5 +1,7 @@
 #include <Arduino.h>
-#include <SoftwareSerial.h>
+#include <AltSoftSerial.h>
+// #include <SoftwareSerial.h>
+
 #include "tx.h"
 
 // #ifndef LONG_MAX
@@ -7,11 +9,14 @@
 // #endif
 // pio device monitor -e uno
 
-#define RX 10
-#define TX 11
+// #define RX 8
+// #define TX 9
 #define SYNC 2
+#define EN 10
 
-SoftwareSerial Serial2 (RX, TX);
+AltSoftSerial Serial2;
+// SoftwareSerial Serial2 (RX, TX);
+
 
 int i = 0;
 
@@ -23,11 +28,10 @@ void onSync()
 }
 
 void setup() {
-  pinMode(RX, INPUT);
-  pinMode(TX, OUTPUT);
-  pinMode(SYNC, INPUT_PULLUP);
-  pinMode(7, OUTPUT);
-  Serial2.begin(9600);
+  pinMode(SYNC, INPUT);
+  pinMode(EN, OUTPUT);
+  digitalWrite(EN, 0);
+  Serial2.begin(9600);  
   Serial.begin(9600);
   setPorts(Serial2, Serial);
   // attachInterrupt(digitalPinToInterrupt(SYNC), onSync, RISING);
@@ -50,7 +54,7 @@ void loop() {
   }
   old_sense = sense;
   
-  if((micros()-prev >= 500000))                                   // Slot change detected
+  if((micros()-prev >= 8000000))                                   // Slot change detected
   {
     i = (i+1);
     prev = micros();
@@ -61,7 +65,12 @@ void loop() {
     if(i == 1)                                                    // Slot 1 for this device
     {
       if(isTxEmpty()){;}    // do nothing
-      else txSendPacket();
+      else
+      {
+        digitalWrite(EN, 1);
+        txSendPacket();
+        digitalWrite(EN, 0);
+      } 
     }
   }
 }
