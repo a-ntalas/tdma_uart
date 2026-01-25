@@ -42,7 +42,7 @@ void resetSlot()
 
 bool slotLimit()
 {
-    return (current_slot >= 3); 
+    return (current_slot >= 2); 
 }
 
 void txNewPacket(uint64_t packet)
