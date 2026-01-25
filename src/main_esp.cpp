@@ -61,7 +61,7 @@ void loop() {
     Serial.print(isrTime);
     Serial.println(" ms");
 
-    createPacket(50);
+    createPacket(random(99));
 
     if(isTxSlot())             //if SLOT == 0 (master) 
     {

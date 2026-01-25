@@ -47,7 +47,7 @@ void loop() {
   {
     incrementSlot();
     prev = micros();
-    createPacket(50);
+    createPacket(random(99));
     printSlot();
     printQueue();
 
