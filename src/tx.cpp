@@ -40,6 +40,11 @@ void resetSlot()
     current_slot = 0;
 }
 
+bool slotLimit()
+{
+    return (current_slot >= 3); 
+}
+
 void txNewPacket(uint64_t packet)
 {
   if (txIndex >= QUEUE_SIZE)

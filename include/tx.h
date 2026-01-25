@@ -12,6 +12,7 @@ void setSlot(int setter);
 bool isTxSlot();
 void incrementSlot();
 void resetSlot();
+bool slotLimit();
 
 void txNewPacket(uint64_t packet);
 void txClearPacket();

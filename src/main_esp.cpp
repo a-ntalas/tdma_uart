@@ -66,12 +66,13 @@ void loop() {
     if(isTxSlot())             //if SLOT == 0 (master) 
     {
       digitalWrite(SYNC,1);    //send SYNC pulse
-      digitalWrite(EN, 1);
 
       if(isTxEmpty()){;}       // tx buffer is empty
       else 
       {
+        digitalWrite(EN, 1);
         txSendPacket();
+        digitalWrite(EN, 0);
       }
 
     }
