@@ -1,4 +1,4 @@
-#include "tx.h"
+#include "comm.h"
 
 namespace {
   constexpr int QUEUE_SIZE = 3;
