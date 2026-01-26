@@ -1,5 +1,5 @@
 #include <Arduino.h>
-#include "tx.h"
+#include "comm.h"
 
 #include <esp32-hal.h>              // portMUX_TYPE, portENTER_CRITICAL_ISR
 #include <esp32-hal-timer.h>        // hw_timer_t, timerBegin
@@ -24,8 +24,6 @@ void ARDUINO_ISR_ATTR onTimer() {
   xSemaphoreGiveFromISR(timerSemaphore, NULL);   // Give a semaphore that we can check in the loop
   // It is safe to use digitalRead/Write here if you want to toggle an output
 }
-
-int i = 0;
 
 void setup() {
   pinMode(SYNC, OUTPUT);                        // SYNC pulse

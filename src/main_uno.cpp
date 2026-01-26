@@ -2,7 +2,7 @@
 #include <AltSoftSerial.h>
 // #include <SoftwareSerial.h>
 
-#include "tx.h"
+#include "comm.h"
 
 // #ifndef LONG_MAX
 // #define LONG_MAX 2147483647L

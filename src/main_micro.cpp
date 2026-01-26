@@ -1,6 +1,6 @@
 #include <Arduino.h>
 #include <AltSoftSerial.h>
-#include "tx.h"
+#include "comm.h"
 
 // pio device monitor -e uno
 
@@ -36,7 +36,7 @@ void loop() {
   {
     prev = micros();
     resetSlot();
-    createPacket(50);
+    createPacket(random(99));
     Serial.print("\n FRAME\n i = 0\n");
     printQueue();
 
